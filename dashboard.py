@@ -1980,8 +1980,16 @@ def format_er_display(value):
         return format_percent(value)
 
 
+# ============ CLEAR SEARCH CALLBACK ============
+# Must be an on_click callback: Streamlit doesn't allow changing a widget's
+# value after the widget has been drawn in the same run, but callbacks run
+# BEFORE the rerun starts, so resetting the key here is allowed.
+def clear_kol_search():
+    st.session_state["kol_search_input"] = ""
+
+
 # ============ CREATE SEARCH INPUT ============
-search_col1, search_col2 = st.columns([2, 1])
+search_col1, search_col2, search_col3 = st.columns([2, 1, 1])
 
 
 with search_col1:
@@ -2001,6 +2009,18 @@ with search_col2:
     search_button = st.button(
         "Search",
         use_container_width=True
+    )
+
+
+with search_col3:
+
+    st.write("")
+    st.write("")
+
+    st.button(
+        "Clear",
+        use_container_width=True,
+        on_click=clear_kol_search
     )
 
 
@@ -2428,15 +2448,6 @@ else:
         "Enter a KOL name above and click Search "
         "to view their performance details."
     )
-
-
-# ============================================================
-# CLEAR SEARCH
-# ============================================================
-if kol_search:
-
-    if st.button("Clear Search"):
-        st.rerun()
 
 
 # ============================================================
